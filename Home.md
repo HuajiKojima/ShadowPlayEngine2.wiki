@@ -76,7 +76,7 @@ $ xmake -h
 
 在以上步骤完成后即可开始进行编辑与编译，同样地，还请创建一个新分支进行你自己的开发。
 
-5. 使用VSCode构建（Ubuntu）
+### 5. 使用VSCode构建（Ubuntu）
 
 一部分的步骤与Windows平台下大致相同，同样推荐为vscode安装xmake插件以及C/C++插件。在安装完vulkan sdk之后请设置PATH以及LD_LIBRARY_PATH环境变量，之后在项目目录下直接打开vscode，点击插件提供的build即可构建。
 
