@@ -2,7 +2,7 @@
 
 ## 简介
 
-首先，欢迎来到“皮影戏游戏引擎2”的项目Wiki！本项目是本人的第二个游戏引擎项目，第一个游戏引擎项目是ShadowPlayEngine，并未开源，因为是本人的毕业设计作品，项目的部分文件以及源码著作权归属于本人母校，为了避免未来可能会发生的纠纷，所以不打算开源。本Wiki主要作为本项目的构建部署步骤的说明文档以及API文档。设计思路等可以移步至我的github博客（github主页就有，不在此处放链接了）。
+首先，欢迎来到“皮影戏游戏引擎2”的项目Wiki！本项目是本人的第二个游戏引擎项目，第一个游戏引擎项目是ShadowPlayEngine，并未开源，因为是本人的毕业设计作品，项目的部分文件以及源码的著作权归属于本人母校，为了避免未来可能会发生的纠纷，所以不打算开源。本Wiki主要作为本项目的构建部署步骤的说明文档以及API文档。设计思路等可以移步至我的github博客（github主页就有，不在此处放链接了）。
 
 First of all, Welcome to the ShadowPlayEngine2 wiki! This wiki is describe the step of how to build this project and API's notice.
 
@@ -40,7 +40,7 @@ $ xmake -h
 
 接下来打开解决方案即可开始进行编辑与构建，不过推荐另起一个新分支后再进行项目生成操作。
 
-### 2. 使用VSCode 进行构建(Windows):
+### 4. 使用VSCode 进行构建(Windows):
 
 在使用VSCode进行开发之前，建议先为你的VSCode安装XMake扩展插件以及微软官方的C/C++扩展插件，安装完成后直接在你的VSCode中“打开文件夹”即可，在初次构建之前，请先在根目录中
 运行命令```$ xmake```，确保生成“.xmake”文件夹后再进行开发。
@@ -75,5 +75,23 @@ $ xmake -h
 这样即可甩掉让人烦恼的红色波浪线了
 
 在以上步骤完成后即可开始进行编辑与编译，同样地，还请创建一个新分支进行你自己的开发。
+
+5. 使用VSCode构建（Ubuntu）
+
+一部分的步骤与Windows平台下大致相同，同样推荐为vscode安装xmake插件以及C/C++插件。在安装完vulkan sdk之后请设置PATH以及LD_LIBRARY_PATH环境变量，之后在项目目录下直接打开vscode，点击插件提供的build即可构建。
+
+若在构建过程中提示缺少cmake，请先安装cmake，因为这里的vulkan sdk包导入采用的是cmake的导入方式。
+
+同样的，若vscode在代码中显示红色波浪线，请在include path中添加相关库的include地址，以下给出在Ubuntu环境下各依赖库的include以及lib地址，方便各位在配置时不会出现问题
+
+vulkansdk：
+* include路径：```/usr/include```
+* bin路径：```/usr/bin```
+* lib路径：```/usr/lib/x86_64-linux-gnu```
+
+glfw以及glm：
+这两个库的include路径因人而异，但大致路径都在```~/.xmake/packages/g/```之下。
+
+
 
 ## How to build this project (English)
