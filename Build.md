@@ -5,11 +5,11 @@
 虽然说本人是“优化至上”派，将极致优化奉为首位，但是为了适应本人的主力开发机，在搭建开发环境时请遵循以下环境要求：
 
 * CPU：支持AVX指令集的x64CPU
-* GPU：至少支持Vulkan 1.3.216版本的GPU
+* GPU：至少支持Vulkan 1.3.216版本以及OpenGL4.6版本的GPU
 * OS：64位OS（Windows10、11，Ubuntu 22.04）
 * C++编译器：支持C++ 14标准
 
-以上标准在之后还会更新以及细化，造成的不便还请谅解。
+其中，由于引擎源码目前只在Ubuntu平台上编译通过并顺利运行，所以只写明了Ubuntu，其它发行版Linux暂未尝试编译，如有什么需要支持的新的Linux发行版，欢迎issue提出。同时以上标准在之后还会更新以及细化，造成的不便还请谅解。
 
 ### 2. 安装依赖
 
@@ -49,6 +49,7 @@ $ xmake -h
                 "VulkanSDK的include路径",
                 "GLFW的include路径",
                 "GLM的include路径",
+                "glad的include路径",
                 "TinyXML2的include路径"
             ],
             "defines": [
@@ -86,8 +87,8 @@ vulkansdk：
 * bin路径：```/usr/bin```
 * lib路径：```/usr/lib/x86_64-linux-gnu```
 
-glfw以及glm：
-这两个库的include路径因人而异，但大致路径都在```~/.xmake/packages/g/```之下。
+glfw, glad以及glm：
+这几个库的include路径因人而异，但大致路径都在```~/.xmake/packages/g/```之下。
 
 
 
@@ -98,13 +99,13 @@ glfw以及glm：
 Here is the environment demand of this project:
 
 * CPU: The x64 CPU and support AVX.
-* GPU: Mordern GPU and support Vulkan (version 1.3.216 or better).
+* GPU: Mordern GPU support Vulkan (version 1.3.216 or better) and OpenGL (version 4.6).
 * OS: x64 OS (Windows 10 and 11, Ubuntu 22.04).
 * Compiler: Support the C++ 14 standard.
 
 ### 2. Install the rely
 
-This project use three graphics apis: Vulkan, OpenGL and DirectX to develop, and Vulkan is main graphics api at now. So, you need to install Vulkan SDK on your machine before you build this project. Please visit [here](https://vulkan-tutorial.com/Development_environment) to install vulkan. **(P.S. GLFW, glm and other rely library will be auto install in the xmake build, don`t worry.)**
+This project use three graphics apis: Vulkan, OpenGL and DirectX to develop, but Vukan SDK is not install on your develop environment by default, you need to install Vulkan SDK on your machine by yourself before build this project. Please visit [here](https://vulkan-tutorial.com/Development_environment) to install vulkan. **(P.S. GLFW, glad, glm and other rely library will be auto install in the xmake build, don`t worry.)**
 
 Next, this project use xmake tool to build. Please visit [here](https://xmake.io/#/) to know how to install xmake and use it. After you install, you can input this command in the bash:
 
@@ -135,6 +136,7 @@ But, the xmake extension of VSCode don`t provide the project include path to VSC
                 "VulkanSDK include path",
                 "GLFW include path",
                 "GLM include path",
+                "glad include path",
                 "TinyXML2 include path"
             ],
             "defines": [
@@ -168,7 +170,7 @@ vulkansdk：
 * bin: ```/usr/bin```
 * lib: ```/usr/lib/x86_64-linux-gnu```
 
-glfw, glm and other rely：
+glfw, glad, glm and other rely：
 ```~/.xmake/packages/first parameter of rely name/rely name```
 
 Please input these path and macros to the "c_cpp_properties.json" to wipe out the "Littile Red Line".
